@@ -113,7 +113,8 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
     .nav-links a.link {
@@ -148,9 +149,6 @@
     .btn-wa:hover {
       background: var(--whatsapp-hover);
       transform: translateY(-1px);
-      <button id="btn-instalar-app" class="btn-secondary" style="display:none; cursor:pointer;" type="button">
-          📲 Instalar App
-        </button>
     }
 
     .btn-blue {
@@ -244,13 +242,13 @@
 
     .btn-secondary {
       display: inline-block;
-      padding: 11px 20px;
+      padding: 11px 18px;
       border-radius: 8px;
       border: 1.5px solid var(--marino);
       color: var(--marino);
       text-decoration: none;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       background: var(--blanco);
     }
 
@@ -653,6 +651,9 @@
         <a href="#modalidades" class="link">Remoto y Pólizas</a>
         <a href="#conexion" class="link">Conexión Remota</a>
         <a href="#cotizar" class="link">Cotizar</a>
+        <button id="btn-instalar-app" class="btn-secondary" style="display:none; cursor:pointer;" type="button">
+          📲 Instalar App
+        </button>
         <a class="btn-wa" href="https://wa.me/529986428817?text=Hola%2C%20me%20interesa%20informaci%C3%B3n%20de%20La%20Red%20Soluciones." target="_blank" rel="noopener">
           WhatsApp: 998 642 8817
         </a>
@@ -1011,4 +1012,3 @@
   </script>
 </body>
 </html>
-

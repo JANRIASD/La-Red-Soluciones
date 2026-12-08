@@ -11,6 +11,11 @@
   <meta property="og:description" content="Soporte técnico remoto y en sitio, redes, CCTV, hardware y sistemas para hogar y empresas en Cancún, Playa del Carmen y Tulum." />
   <meta property="og:image" content="logo.png" />
   <meta property="og:type" content="website" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  <meta name="theme-color" content="#0a365d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="La Red TI" />
 
   <style>
     :root {
@@ -143,6 +148,9 @@
     .btn-wa:hover {
       background: var(--whatsapp-hover);
       transform: translateY(-1px);
+      <button id="btn-instalar-app" class="btn-secondary" style="display:none; cursor:pointer;" type="button">
+          📲 Instalar App
+        </button>
     }
 
     .btn-blue {
@@ -959,6 +967,47 @@
     }
 
     actualizarMensaje();
+  </script>
+  <script>
+    // Registrar Service Worker para PWA
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch((err) => {
+          console.log("Error al registrar Service Worker:", err);
+        });
+      });
+    }
+
+    // Manejar botón de instalación PWA
+    let deferredPrompt;
+    const btnInstalar = document.getElementById("btn-instalar-app");
+    const esIOS = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+    const yaInstalada = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
+
+    if (!yaInstalada && esIOS && btnInstalar) {
+      btnInstalar.style.display = "inline-block";
+      btnInstalar.addEventListener("click", () => {
+        alert("Para instalar La Red Soluciones en tu iPhone/iPad:\n1. Toca el botón Compartir (cuadro con flecha hacia arriba).\n2. Selecciona 'Agregar a inicio'.");
+      });
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (!yaInstalada && btnInstalar) {
+        btnInstalar.style.display = "inline-block";
+      }
+    });
+
+    if (btnInstalar) {
+      btnInstalar.addEventListener("click", async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        btnInstalar.style.display = "none";
+      });
+    }
   </script>
 </body>
 </html>

@@ -1,9 +1,10 @@
-const CACHE_NAME = "la-red-soluciones-v1";
+const CACHE_NAME = "la-red-soluciones-v2";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./logo.png"
+  "./logo.png",
+  "./icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {
